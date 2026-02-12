@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Be My Valentine? 💖</title>
+    <style>
+        body {
+            background-color: #ffdde1;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        h1 {
+            font-size: 40px;
+            color: #d6336c;
+        }
+
+        .buttons {
+            margin-top: 40px;
+        }
+
+        button {
+            font-size: 20px;
+            padding: 15px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        #message {
+            margin-top: 40px;
+            font-size: 28px;
+            color: #c9184a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Will you be my Valentine? 💕</h1>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="sayYes()">Yes 💖</button>
+        <button id="noBtn" onclick="shrinkNo()">No 😢</button>
+    </div>
+
+    <div id="message"></div>
+
+    <script>
+        let noSize = 1;
+
+        function shrinkNo() {
+            noSize -= 0.2;
+            document.getElementById("noBtn").style.transform = "scale(" + noSize + ")";
+            
+            if (noSize <= 0.2) {
+                document.getElementById("noBtn").style.display = "none";
+            }
+        }
+
+        function sayYes() {
+            document.getElementById("message").innerHTML = "YAYYY!!! 💖 I can't wait for our Valentine's date!!! 💕🥰";
+            document.querySelector(".buttons").style.display = "none";
+        }
+    </script>
+
+</body>
+</html>
